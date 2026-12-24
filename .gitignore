@@ -1,3 +1,7 @@
+credentials.json
+tokens/
+target/
+
 # Compiled class file
 *.class
 
