@@ -53,3 +53,7 @@ manager.deleteRow(fileId, 2);
 
 // Delete by content match
 manager.deleteByMatch(fileId, "coffee");
+```
+
+## License
+MIT
