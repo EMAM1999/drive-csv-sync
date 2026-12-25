@@ -51,4 +51,18 @@ public class DriveCsvManager {
               }
        }
 
+
+       /**
+        Wraps an existing Drive file (must be accessible under the current scope).
+        */
+       public DriveCsvFile openCsv(String fileId) throws IOException {
+              File meta = driveService.files().get(fileId)
+                      .setFields("id,name,mimeType")
+                      .execute();
+              if ( !"text/csv".equals(meta.getMimeType()) ) {
+                     throw new IOException("Not a CSV file: " + meta.getMimeType());
+              }
+              return new DriveCsvFile(driveService , meta.getName() , fileId);
+       }
+
 }

@@ -35,13 +35,17 @@ public class DriveCsvFile extends DriveFile {
 
 
        @Override
-       public Object delete() throws IOException , CsvException {
-              throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+       public void delete() throws IOException , CsvException {
+              getDriveService().files().delete(getFileId()).execute();
+              allRows = null;
        }
 
 
-       public List<String[]> getAllRows() {
-              return allRows;
+       public List<String[]> getAllRows() throws IOException , CsvException {
+              if ( allRows == null ) {
+                     read();
+              }
+              return new ArrayList(allRows);
        }
 
 
@@ -73,7 +77,7 @@ public class DriveCsvFile extends DriveFile {
        @Override
        public void deleteRow(int rowIndex) throws IOException , CsvException {
               if ( allRows == null ) {
-                     allRows = read();
+                     read();
               }
               if ( rowIndex >= 0 && rowIndex < allRows.size() ) {
                      allRows.remove(rowIndex);
@@ -83,9 +87,9 @@ public class DriveCsvFile extends DriveFile {
 
 
        // ---------- Delete by content match ----------
-       public void deleteByMatch(String fileId , String matchValue) throws IOException , CsvException {
+       public void deleteByMatch(String matchValue) throws IOException , CsvException {
               if ( allRows == null ) {
-                     allRows = read();
+                     read();
               }
               List<String[]> retained = new ArrayList<>();
               for ( String[] row : allRows ) {
@@ -100,6 +104,7 @@ public class DriveCsvFile extends DriveFile {
                             retained.add(row);
                      }
               }
+              allRows = retained;
               write(retained);
        }
 
@@ -107,11 +112,16 @@ public class DriveCsvFile extends DriveFile {
        // ---------- Core: overwrite ----------
        @Override
        public boolean write(Object data) throws IOException , CsvException {
-              List<String[]> rows = new ArrayList<>();
-              if ( data instanceof List
-                      && (((List) data).isEmpty() || ((List) data).get(0) instanceof String[]) ) {
-              } else {
+              if ( !(data instanceof List) ) {
                      return false;
+              }
+              List<?> raw = (List<?>) data;
+              List<String[]> rows = new ArrayList<>();
+              for ( Object item : raw ) {
+                     if ( !(item instanceof String[]) ) {
+                            return false;
+                     }
+                     rows.add((String[]) item);
               }
 
               java.io.File tempFile = java.io.File.createTempFile("drive_csv_" , ".csv");
