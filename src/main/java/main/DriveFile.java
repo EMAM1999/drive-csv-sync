@@ -54,6 +54,6 @@ public abstract class DriveFile {
        public abstract void deleteRow(int rowIndex) throws IOException , CsvException;
 
 
-       public abstract Object delete() throws IOException , CsvException;
+       public abstract void delete() throws IOException , CsvException;
 
 }

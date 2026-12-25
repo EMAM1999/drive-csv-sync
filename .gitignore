@@ -40,3 +40,6 @@ hs_err_pid*
 replay_pid*
 /build/
 /dist/
+/target/
+/tokens/
+/resources/credentials.json
