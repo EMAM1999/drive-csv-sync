@@ -12,7 +12,7 @@ public class Main {
 
         // 1. Create a new CSV with a header row
         DriveCsvFile csvFile = manager.create("data.csv",
-                new String[]{"name", "age", "gender"});
+                new String[] { "name", "age", "gender" });
 
         // 2. Read existing rows
         List<String[]> rows = csvFile.read();
@@ -22,7 +22,7 @@ public class Main {
         }
 
         // 3. Append a row
-        csvFile.append(new String[]{"2026-01-01", "coffee", "3.50"});
+        csvFile.append(new String[] { "2026-01-01", "coffee", "3.50" });
         System.out.println("Appended one row.");
 
         // 4. Confirm via cached rows

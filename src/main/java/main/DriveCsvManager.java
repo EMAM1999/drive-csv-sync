@@ -8,6 +8,7 @@ package main;
 import com.google.api.client.http.FileContent;
 import com.google.api.services.drive.Drive;
 import com.google.api.services.drive.model.File;
+import com.google.api.services.drive.model.FileList;
 import com.opencsv.CSVWriter;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -63,6 +64,24 @@ public class DriveCsvManager {
                      throw new IOException("Not a CSV file: " + meta.getMimeType());
               }
               return new DriveCsvFile(driveService , meta.getName() , fileId);
+       }
+
+
+       public DriveCsvFile openCsvByName(String fileName) throws IOException {
+              Drive.Files.List request = driveService.files().list()
+                      .setQ("name = '" + fileName + "' and trashed = false")
+                      .setFields("files(id,name,mimeType)")
+                      .setPageSize(1);
+
+              FileList result = request.execute();
+              if ( result.getFiles() == null || result.getFiles().isEmpty() ) {
+                     throw new IOException("File not found: " + fileName);
+              }
+              File f = result.getFiles().get(0);
+              if ( !"text/csv".equals(f.getMimeType()) ) {
+                     throw new IOException("Not a CSV file: " + f.getMimeType());
+              }
+              return new DriveCsvFile(driveService , f.getName() , f.getId());
        }
 
 }

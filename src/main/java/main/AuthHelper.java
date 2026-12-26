@@ -1,4 +1,5 @@
 package main;
+
 import com.google.api.client.auth.oauth2.Credential;
 import com.google.api.client.extensions.java6.auth.oauth2.AuthorizationCodeInstalledApp;
 import com.google.api.client.extensions.jetty.auth.oauth2.LocalServerReceiver;
@@ -11,6 +12,7 @@ import com.google.api.client.json.gson.GsonFactory;
 import com.google.api.client.util.store.FileDataStoreFactory;
 import com.google.api.services.drive.Drive;
 import com.google.api.services.drive.DriveScopes;
+import java.io.FileInputStream;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -32,21 +34,22 @@ public class AuthHelper {
 
 
        public static Drive getDriveService() throws IOException , GeneralSecurityException {
+              return getDriveService("/credentials.json");
+       }
+
+
+       public static Drive getDriveService(String credentialsPath) throws IOException , GeneralSecurityException {
               final NetHttpTransport HTTP_TRANSPORT = GoogleNetHttpTransport.newTrustedTransport();
-              Credential credential = getCredentials(HTTP_TRANSPORT);
+              Credential credential = getCredentials(HTTP_TRANSPORT , credentialsPath);
               return new Drive.Builder(HTTP_TRANSPORT , JSON_FACTORY , credential)
                       .setApplicationName(APPLICATION_NAME)
                       .build();
        }
 
 
-       private static Credential getCredentials(final NetHttpTransport HTTP_TRANSPORT) throws IOException {
-              InputStream in = AuthHelper.class.getResourceAsStream("/credentials.json");
-              if ( in == null ) {
-                     throw new FileNotFoundException("Resource not found: /credentials.json");
-              }
-              GoogleClientSecrets clientSecrets
-                      = GoogleClientSecrets.load(JSON_FACTORY , new InputStreamReader(in));
+       private static Credential getCredentials(NetHttpTransport HTTP_TRANSPORT , String credentialsPath) throws IOException {
+              InputStream in = new FileInputStream(credentialsPath);
+              GoogleClientSecrets clientSecrets = GoogleClientSecrets.load(JSON_FACTORY , new InputStreamReader(in));
 
               GoogleAuthorizationCodeFlow flow = new GoogleAuthorizationCodeFlow.Builder(
                       HTTP_TRANSPORT , JSON_FACTORY , clientSecrets , SCOPES)
