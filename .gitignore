@@ -41,5 +41,5 @@ replay_pid*
 /build/
 /dist/
 /target/
-/tokens/
+/tokens/*
 /resources/credentials.json
