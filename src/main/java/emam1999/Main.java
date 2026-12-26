@@ -1,0 +1,55 @@
+package emam1999;
+
+import java.util.List;
+
+import com.google.api.services.gmail.Gmail;
+
+import emam1999.gmail_sync.GmailNotifier;
+import emam1999.google.GoogleAuthHelper;
+import emam1999.google_drive_csv_sync.DriveCsvFile;
+import emam1999.google_drive_csv_sync.DriveCsvManager;
+
+public class Main {
+
+       public static void main(String[] args) throws Exception {
+              testGmail();
+       }
+
+       private static void testGmail() throws Exception {
+              Gmail gmail = GoogleAuthHelper.getGmailService();
+              GmailNotifier notifier = new GmailNotifier(gmail);
+              notifier.send("recipient@example.com", "CSV Sync Complete", "data.csv has been updated.");
+
+       }
+
+       private static void testDrive() throws Exception {
+              DriveCsvManager manager = GoogleAuthHelper.getDriveManager();
+
+              // 1. Create a new CSV with a header row
+              DriveCsvFile csvFile = manager.openCsv("1CNRYW_Rf0Ke0haIwgt9tCIOqSpVlALAw");
+              System.out.println(csvFile.getFileId());
+              // 2. Read existing rows
+              List<String[]> rows = csvFile.read();
+              System.out.println("Rows before: " + rows.size());
+              for (String[] row : rows) {
+                     System.out.println(String.join(", ", row));
+              }
+
+              // 3. Append a row
+              csvFile.append(new String[] { "Hamza", "21", "Male" });
+              System.out.println("Appended one row.");
+
+              // 4. Confirm via cached rows
+              rows = csvFile.getAllRows();
+              System.out.println("Rows after append: " + rows.size());
+
+              // 5. Delete by content match
+              csvFile.deleteByMatch("Donia");
+              System.out.println("Deleted rows matching 'Donia'.");
+
+              // 6. Final
+              rows = csvFile.getAllRows();
+              System.out.println("Rows after delete: " + rows.size());
+       }
+
+}

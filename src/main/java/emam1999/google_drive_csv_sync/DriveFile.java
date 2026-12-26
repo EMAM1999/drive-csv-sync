@@ -3,7 +3,7 @@
  To change this template file, choose Tools | Templates
  and open the template in the editor.
  */
-package main;
+package emam1999.google_drive_csv_sync;
 
 import com.google.api.services.drive.Drive;
 import com.opencsv.exceptions.CsvException;
