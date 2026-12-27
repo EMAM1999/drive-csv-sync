@@ -29,7 +29,7 @@ import java.util.List;
 
 public class GoogleAuthHelper {
 
-       public static String APPLICATION_NAME = "drive-csv-sync";
+       public static String APPLICATION_NAME = "google-sync";
        private static final JsonFactory JSON_FACTORY = GsonFactory.getDefaultInstance();
        private static final String TOKENS_DIRECTORY_PATH = "tokens";
        private static final String CREDENTIALS_PATH = "/credentials.json";

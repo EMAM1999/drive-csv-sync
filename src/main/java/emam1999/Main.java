@@ -15,12 +15,17 @@ public class Main {
               testGmail();
        }
 
+
        private static void testGmail() throws Exception {
-              Gmail gmail = GoogleAuthHelper.getGmailService();
+              Gmail gmail = GoogleAuthHelper.getGmailService("D:\\TOP_Projects\\Working\\google-sync\\src\\main\\resources\\credentials.json");
               GmailNotifier notifier = new GmailNotifier(gmail);
-              notifier.send("recipient@example.com", "CSV Sync Complete", "data.csv has been updated.");
+              notifier.send("moh.ash.ham.998@gmail.com" ,
+                      "I Love you"                       ,
+                      "if(today=== \"10/01\")  {\n \tcelebrate (\"Happy Birthday My Love!\");\n \tloveLeveL = Infinity ;\n}"
+              );
 
        }
+
 
        private static void testDrive() throws Exception {
               DriveCsvManager manager = GoogleAuthHelper.getDriveManager();
@@ -31,12 +36,12 @@ public class Main {
               // 2. Read existing rows
               List<String[]> rows = csvFile.read();
               System.out.println("Rows before: " + rows.size());
-              for (String[] row : rows) {
-                     System.out.println(String.join(", ", row));
+              for ( String[] row : rows ) {
+                     System.out.println(String.join(", " , row));
               }
 
               // 3. Append a row
-              csvFile.append(new String[] { "Hamza", "21", "Male" });
+              csvFile.append(new String[] { "Hamza" , "21" , "Male" });
               System.out.println("Appended one row.");
 
               // 4. Confirm via cached rows
