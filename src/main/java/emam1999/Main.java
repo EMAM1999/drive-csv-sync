@@ -4,10 +4,10 @@ import java.util.List;
 
 import com.google.api.services.gmail.Gmail;
 
-import emam1999.gmail_sync.GmailNotifier;
+import emam1999.google.gmail_sync.GmailNotifier;
 import emam1999.google.GoogleAuthHelper;
-import emam1999.google_drive_csv_sync.DriveCsvFile;
-import emam1999.google_drive_csv_sync.DriveCsvManager;
+import emam1999.google.drive_csv_sync.DriveCsvFile;
+import emam1999.google.drive_csv_sync.DriveCsvManager;
 
 public class Main {
 

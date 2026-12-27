@@ -1,4 +1,4 @@
-package emam1999.gmail_sync;
+package emam1999.google.gmail_sync;
 
 import com.google.api.services.gmail.Gmail;
 import com.google.api.services.gmail.model.Message;
