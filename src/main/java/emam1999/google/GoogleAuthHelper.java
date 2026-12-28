@@ -16,9 +16,8 @@ import com.google.api.services.gmail.Gmail;
 import com.google.api.services.gmail.GmailScopes;
 
 import emam1999.google.gmail_sync.GmailNotifier;
-import emam1999.google.drive_csv_sync.DriveCsvManager;
+import emam1999.google.drive_sync.DriveManager;
 
-import java.io.FileInputStream;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -61,13 +60,13 @@ public class GoogleAuthHelper {
                             .build();
        }
 
-       public static DriveCsvManager getDriveManager() throws IOException, GeneralSecurityException {
-              return new DriveCsvManager(getDriveService());
+       public static DriveManager getDriveManager() throws IOException, GeneralSecurityException {
+              return new DriveManager(getDriveService());
        }
 
-       public static DriveCsvManager getDriveManager(String credentialsPath)
+       public static DriveManager getDriveManager(String credentialsPath)
                      throws IOException, GeneralSecurityException {
-              return new DriveCsvManager(getDriveService(credentialsPath));
+              return new DriveManager(getDriveService(credentialsPath));
        }
 
        public static Drive getDriveService() throws IOException, GeneralSecurityException {
@@ -84,7 +83,7 @@ public class GoogleAuthHelper {
 
        private static Credential getCredentials(NetHttpTransport HTTP_TRANSPORT, String credentialsPath)
                      throws IOException {
-              InputStream in = new FileInputStream(credentialsPath);
+              InputStream in = GoogleAuthHelper.class.getResourceAsStream(credentialsPath);
               GoogleClientSecrets clientSecrets = GoogleClientSecrets.load(JSON_FACTORY, new InputStreamReader(in));
 
               GoogleAuthorizationCodeFlow flow = new GoogleAuthorizationCodeFlow.Builder(

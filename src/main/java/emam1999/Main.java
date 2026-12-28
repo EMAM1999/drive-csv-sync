@@ -6,13 +6,15 @@ import com.google.api.services.gmail.Gmail;
 
 import emam1999.google.gmail_sync.GmailNotifier;
 import emam1999.google.GoogleAuthHelper;
-import emam1999.google.drive_csv_sync.DriveCsvFile;
-import emam1999.google.drive_csv_sync.DriveCsvManager;
+import emam1999.google.drive_sync.DriveCsvFile;
+import emam1999.google.drive_sync.DriveManager;
+import emam1999.google.drive_sync.MimeType;
 
 public class Main {
 
        public static void main(String[] args) throws Exception {
-              testGmail();
+//              testDriveUpload();
+              testDriveDownload();
        }
 
 
@@ -20,15 +22,24 @@ public class Main {
               Gmail gmail = GoogleAuthHelper.getGmailService("D:\\TOP_Projects\\Working\\google-sync\\src\\main\\resources\\credentials.json");
               GmailNotifier notifier = new GmailNotifier(gmail);
               notifier.send("moh.ash.ham.998@gmail.com" ,
-                      "I Love you"                       ,
+                      "I Love you" ,
                       "if(today=== \"10/01\")  {\n \tcelebrate (\"Happy Birthday My Love!\");\n \tloveLeveL = Infinity ;\n}"
               );
+       }
 
+
+       private static void testDriveUpload() throws Exception {
+              DriveManager manager = GoogleAuthHelper.getDriveManager();
+              manager.upload("database.db" , "D:\\TOP_Projects\\Working\\AuthModule\\auth_test.db" , MimeType.SQLITE);
+       }
+       private static void testDriveDownload() throws Exception {
+              DriveManager manager = GoogleAuthHelper.getDriveManager();
+              manager.download("database.db" , "D:\\TOP_Projects\\Working\\AuthModule\\database.db");
        }
 
 
        private static void testDrive() throws Exception {
-              DriveCsvManager manager = GoogleAuthHelper.getDriveManager();
+              DriveManager manager = GoogleAuthHelper.getDriveManager();
 
               // 1. Create a new CSV with a header row
               DriveCsvFile csvFile = manager.openCsv("1CNRYW_Rf0Ke0haIwgt9tCIOqSpVlALAw");

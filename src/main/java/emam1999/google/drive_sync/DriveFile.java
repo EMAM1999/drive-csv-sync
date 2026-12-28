@@ -1,9 +1,4 @@
-/*
- To change this license header, choose License Headers in Project Properties.
- To change this template file, choose Tools | Templates
- and open the template in the editor.
- */
-package emam1999.google.drive_csv_sync;
+package emam1999.google.drive_sync;
 
 import com.google.api.services.drive.Drive;
 import com.opencsv.exceptions.CsvException;
