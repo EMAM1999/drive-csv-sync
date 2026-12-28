@@ -133,3 +133,20 @@ Do not commit credentials.json or the tokens/ folder to Git. Add both to .gitign
 ```
 The steps are ordered so that the OAuth consent screen is configured **before** creating the client ID — if you create the client ID first, Google will block it until the consent screen is set up, so this order avoids a confusing error.
 ```
+
+
+# Import in your maven project
+```xml
+	<repositories>
+		<repository>
+		    <id>jitpack.io</id>
+		    <url>https://jitpack.io</url>
+		</repository>
+	</repositories>
+
+	<dependency>
+	    <groupId>com.github.emam1999</groupId>
+	    <artifactId>google-sync</artifactId>
+	    <version>Tag</version>
+	</dependency> 
+```
